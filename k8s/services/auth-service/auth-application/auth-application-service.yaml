@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth-service
+  namespace: demo-stripe-system
+spec:
+  selector:
+    app: auth-service
+  ports:
+    - port: 2002 
+      targetPort: 2002 
+  type: ClusterIP

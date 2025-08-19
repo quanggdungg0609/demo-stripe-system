@@ -1,0 +1,31 @@
+apiVersion: skaffold/v2beta29
+kind: Config
+metadata:
+  name: project-demo-stripe
+
+build: {}
+
+deploy:
+  kubectl:
+    manifests:
+      - namespace.yaml
+      - infrastructures/**/*.yaml
+      - services/**/*.yaml
+
+profiles:
+  - name: all-infra
+    deploy:
+      kubectl:
+        manifests:
+          - namespace.yaml
+          - infrastructures/**/*.yaml
+          - services/**/*.yaml
+
+
+  - name: dev-env
+    deploy:
+      kubectl:
+        manifests:
+          - infrastructures/kafka/*.yaml
+          - services/auth-service/**/*.yaml
+          - services/user-management-service/**/*.yaml

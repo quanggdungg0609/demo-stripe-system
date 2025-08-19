@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: ${APP_NAME:demo-stripe}
+  
+  # DevTools configuration
+  devtools:
+    restart:
+      enabled: ${DEVTOOLS_RESTART_ENABLED:true}
+    livereload:
+      enabled: ${DEVTOOLS_LIVERELOAD_ENABLED:true}
+      port: ${DEVTOOLS_LIVERELOAD_PORT:35729}
+  
+  # R2DBC configuration for reactive PostgreSQL
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:user-db}
+    username: ${DB_USERNAME:myuser}
+    password: ${DB_PASSWORD:secret}
+    pool:
+      initial-size: ${DB_POOL_INITIAL_SIZE:10}
+      max-size: ${DB_POOL_MAX_SIZE:20}
+      max-idle-time: ${DB_POOL_MAX_IDLE_TIME:30m}
+      validation-query: SELECT 1
+  
+  # Flyway configuration
+  flyway:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:user-db}
+    user: ${DB_USERNAME:myuser}
+    password: ${DB_PASSWORD:secret}
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    schemas: public
+    clean-disabled: ${FLYWAY_CLEAN_DISABLED:false}  # Cho phép clean database
+    clean-on-validation-error: ${FLYWAY_CLEAN_ON_VALIDATION_ERROR:true}  # Tự động clean khi có lỗi validation
+    # Chế độ mặc định là drop-create, có thể chuyển sang update bằng cách đặt biến môi trường
+    clean-on-start: ${FLYWAY_CLEAN_ON_START:true}  # Mặc định xóa database khi khởi động
+
+# Server configuration
+server:
+  port: ${USER_MANAGEMENT_PORT:2001}
+
+# Logging configuration
+logging:
+  level:
+    com.exemple.demo: ${LOG_LEVEL_APP:INFO}
+    org.springframework.web: ${LOG_LEVEL_WEB:DEBUG}
+    io.r2dbc.postgresql: ${LOG_LEVEL_R2DBC:INFO}
+    org.flywaydb: INFO
+    root: ${LOG_LEVEL_ROOT:INFO}
+
+# Auth Service configuration
+auth-service:
+  url: ${AUTH_SERVICE_URL:http://auth-service:2002}
+  endpoints:
+    register: /api/v1/auth/register

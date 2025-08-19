@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: auth-service-config
+  namespace: demo-stripe-system
+data:
+  SPRING_R2DBC_URL: "r2dbc:postgresql://postgres-authdb-service:5432/auth-db"
+  SPRING_FLYWAY_URL: "jdbc:postgresql://postgres-authdb-service:5432/auth-db"
+  DB_USERNAME: "myuser"
+
+
+  REDIS_HOST: "redis-auth-service"
+  REDIS_PORT: "6379"
+
+  APP_NAME: "demo-auth-stripe"
+  AUTH_SERVICE_PORT: "2002"
+  DB_POOL_INITIAL_SIZE: "10"
+  DB_POOL_MAX_SIZE: "20"
+  DB_POOL_MAX_IDLE_TIME: "30m"
+  FLYWAY_CLEAN_DISABLED: "false"
+  FLYWAY_CLEAN_ON_VALIDATION_ERROR: "true"
+  FLYWAY_CLEAN_ON_START: "true"
+  JWT_ACCESS_TOKEN_EXPIRATION: "3600"
+  JWT_REFRESH_TOKEN_EXPIRATION: "86400"
+  USER_MANAGEMENT_SERVICE_URL: "http://user-management-service:2001"
+  LOG_LEVEL_ROOT: "INFO"
+  LOG_LEVEL_APP: "INFO"
+  LOG_LEVEL_WEB: "INFO"
+  LOG_LEVEL_R2DBC: "INFO"

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-management-deployment
+  namespace: demo-stripe-system
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-management
+  template:
+    metadata:
+      labels:
+        app: user-management
+    spec:
+      containers:
+      - name: user-management-container
+        image: nginx:alpine # placeholder image
+        ports:
+        - containerPort: 2001
+        envFrom:
+        - configMapRef:
+
+            name: user-management-config
+        - secretRef:
+            name: user-management-secret

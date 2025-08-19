@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-auth-service-config
+  namespace: demo-stripe-system
+data:
+  POSTGRES_DB: auth-db
+  POSTGRES_USER: myuser
+  PGPORT: "5432"

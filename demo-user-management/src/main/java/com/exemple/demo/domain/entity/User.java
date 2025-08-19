@@ -1,0 +1,39 @@
+package com.exemple.demo.domain.entity;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+import com.exemple.demo.infrastructure.persistence.entity.UserEntity;
+
+import lombok.Builder;
+import lombok.Data;
+
+@Data
+@Builder
+public class User {
+    private UUID id;
+    private String username;
+    private String firstName;
+    private String lastName;
+    private String email;
+    private String organizationName;
+    private AccountType accountType;
+    private AccountStatus status; 
+
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public enum AccountType{
+        CUSTOMER,
+        ADMIN,
+        MODERATOR
+    }
+    
+  
+    public enum AccountStatus {
+        ACTIVE,    
+        INACTIVE,  
+        DELETED,   
+        BANNED    
+    }
+}
